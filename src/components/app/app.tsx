@@ -29,7 +29,6 @@ export const App = (): React.JSX.Element => {
       })
       .catch((error: unknown): void => {
         console.log(error);
-        throw Error(`Something goes wrong: ${String(error)}`);
       });
   }, []);
 

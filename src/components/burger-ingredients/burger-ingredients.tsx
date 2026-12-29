@@ -1,19 +1,14 @@
 import { Preloader, Tab } from '@krgaa/react-developer-burger-ui-components';
-import { useState } from 'react';
 
 import { BurgerIngredientsBlock } from '@components/burger-ingredients/block/burger-ingredients-block.tsx';
 import { BurgerIngredientsList } from '@components/burger-ingredients/list/burger-ingredients-list.tsx';
 import { IngredientDetails } from '@components/ingredient-details/ingredient-details.tsx';
 import { Modal } from '@components/modal/modal.tsx';
+import { useModal } from '@hooks/useModal.ts';
 
 import type { TDataLoadState, TIngredient } from '@utils/types';
 
 import styles from './burger-ingredients.module.css';
-
-type TModalStateType = {
-  isOpened: boolean;
-  ingredient: TIngredient | null;
-};
 
 export const BurgerIngredients = ({
   ingredients,
@@ -26,22 +21,11 @@ export const BurgerIngredients = ({
     { bun: [], main: [], sauce: [] }
   );
 
-  const [modalState, setModalState] = useState<TModalStateType>({
-    isOpened: false,
-    ingredient: null,
-  });
+  const { isModalOpen, modalValue, openModal, closeModal } = useModal<TIngredient>();
 
   const jumpToIngredientsBlock = (value: string): void => {
     const htmlElement = document.getElementById(value);
     htmlElement?.scrollIntoView({ behavior: 'smooth', block: 'start' });
-  };
-
-  const handleModalOpen = (ingredient: TIngredient): void => {
-    setModalState({ isOpened: true, ingredient: ingredient });
-  };
-
-  const handleModalClose = (): void => {
-    setModalState({ isOpened: false, ingredient: null });
   };
 
   return (
@@ -64,20 +48,20 @@ export const BurgerIngredients = ({
         {!isLoading && ingredients && (
           <>
             <BurgerIngredientsBlock title="Булки" jumpId="bun">
-              <BurgerIngredientsList list={bun} onClick={handleModalOpen} />
+              <BurgerIngredientsList list={bun} onClick={openModal} />
             </BurgerIngredientsBlock>
             <BurgerIngredientsBlock title="Начинки" jumpId="main">
-              <BurgerIngredientsList list={main} onClick={handleModalOpen} />
+              <BurgerIngredientsList list={main} onClick={openModal} />
             </BurgerIngredientsBlock>
             <BurgerIngredientsBlock title="Соусы" jumpId="sauce">
-              <BurgerIngredientsList list={sauce} onClick={handleModalOpen} />
+              <BurgerIngredientsList list={sauce} onClick={openModal} />
             </BurgerIngredientsBlock>
           </>
         )}
       </main>
-      {modalState.isOpened && modalState.ingredient && (
-        <Modal title="Детали ингридиента" onClose={handleModalClose}>
-          <IngredientDetails ingredient={modalState.ingredient} />
+      {isModalOpen && modalValue && (
+        <Modal title="Детали ингридиента" onClose={closeModal}>
+          <IngredientDetails ingredient={modalValue} />
         </Modal>
       )}
     </section>

@@ -13,7 +13,7 @@ export const IngredientDetails = ({
 
   return (
     <div className={styles.ingredient_details_container}>
-      <img className="mb-4" src={image_large} alt="default-ingredient-image" />
+      <img className="mb-4" src={image_large} alt={`image for ${name}`} />
       <p className="text text_type_main-medium mb-8">{name}</p>
       <div className={`${styles.ingredient_details_elements} mb-5`}>
         <div>

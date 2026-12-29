@@ -25,7 +25,7 @@ export const BurgerIngredientsItem = ({
     <div className={`${styles.burger_ingredient_item} mb-8`} onClick={handleClick}>
       {counter > 0 && <Counter count={counter} size="default" />}
       <div className="pl-4 pr-4">
-        <img src={image} alt="default-ingredient-image" />
+        <img src={image} alt={`image for ${name}`} />
         <div className={styles.burger_price_container}>
           {price}&nbsp;
           <CurrencyIcon type="primary" />

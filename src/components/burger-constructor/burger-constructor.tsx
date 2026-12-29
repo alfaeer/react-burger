@@ -3,29 +3,21 @@ import {
   CurrencyIcon,
   Preloader,
 } from '@krgaa/react-developer-burger-ui-components';
-import { useState } from 'react';
 
 import { BurgerConstructorItem } from '@components/burger-constructor/item/burger-constructor-item.tsx';
 import { Modal } from '@components/modal/modal.tsx';
 import { OrderDetails } from '@components/order-details/order-details.tsx';
+import { useModal } from '@hooks/useModal.ts';
 
 import type { TDataLoadState, TIngredient } from '@utils/types';
 
 import styles from './burger-constructor.module.css';
 
-type TModalStateType = {
-  isOpened: boolean;
-  orderId: number | null;
-};
-
 export const BurgerConstructor = ({
   ingredients,
   isLoading,
 }: TDataLoadState): React.JSX.Element => {
-  const [modalState, setModalState] = useState<TModalStateType>({
-    isOpened: false,
-    orderId: null,
-  });
+  const { isModalOpen, modalValue, openModal, closeModal } = useModal<number>();
 
   const hardcodedFirstBun = ingredients.find((item) => item.type === 'bun');
   ingredients = ingredients.filter((item) => item.type !== 'bun');
@@ -36,14 +28,6 @@ export const BurgerConstructor = ({
 
   const handleItemDelete = (ingredient: TIngredient): void => {
     console.log(`will be deleted ${ingredient.name}`);
-  };
-
-  const handleModalOpen = (): void => {
-    setModalState({ isOpened: true, orderId: Math.round(Math.random() * 123456) });
-  };
-
-  const handleModalClose = (): void => {
-    setModalState({ isOpened: false, orderId: null });
   };
 
   return (
@@ -91,15 +75,15 @@ export const BurgerConstructor = ({
             size="large"
             type="primary"
             extraClass="ml-10"
-            onClick={handleModalOpen}
+            onClick={() => openModal(Math.round(Math.random() * 123456))}
           >
             Оформить заказ
           </Button>
         </div>
       </section>
-      {modalState.isOpened && (
-        <Modal title="" onClose={handleModalClose}>
-          <OrderDetails orderId={modalState.orderId} />
+      {isModalOpen && (
+        <Modal title="" onClose={closeModal}>
+          <OrderDetails orderId={modalValue} />
         </Modal>
       )}
     </>

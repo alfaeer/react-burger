@@ -27,7 +27,7 @@ export const BurgerConstructorItem = ({
         className={`${styles.burger_item_ingredient} ml-2 ${isLocked && 'mb-2 pl-6 pr-4'}`}
       >
         <ConstructorElement
-          text={ingredient.name}
+          text={`${ingredient.name} ${isLocked && type && (type === 'top' ? '(верх)' : '(низ)')}`}
           thumbnail={ingredient.image_mobile}
           price={ingredient.price}
           isLocked={isLocked}
